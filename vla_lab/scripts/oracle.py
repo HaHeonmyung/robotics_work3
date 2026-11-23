@@ -395,8 +395,11 @@ def pull_drawer(o, side, drawer_body, pull=0.14, side_shift=-0.01, beta=None, ga
     yield from o.move(side, p + 0.06 * UP - 0.06 * np.r_[a[:2], 0.0], R, speed=0.08, stage=stage_prefix + "release_back")
 
 
+T4_PULL = float(os.environ.get("ORACLE_T4_PULL", 0.14))  # team 6: hand travel of the T4 pull (m); 0.14 is the course default
+
+
 def plan_T4(o):
-    yield from pull_drawer(o, "left", "Drawer001")
+    yield from pull_drawer(o, "left", "Drawer001", pull=T4_PULL)
     yield from o.home("left")
 
 
