@@ -433,8 +433,27 @@ def plan_T7(o):
     yield from o.move(side, T7_CLEAR, stage="retreat")
 
 
+T9_FINISH = os.environ.get("ORACLE_T9_FINISH", "bar")  # team 6: "bar" = course default, "panel" = final push on the flat drawer front
+
+
 def plan_T9(o):
     side = "left"
+    if os.environ.get("ORACLE_T9_DEBUG"):  # team 6: geometry of the bottom drawer front (robot frame)
+        pts = o.env._link_points_robot("Drawer003")
+        fx = pts[:, 0].min()
+        slab = pts[pts[:, 0] < fx + 0.035]
+        body = pts[pts[:, 0] >= fx + 0.035]
+        print("T9DEBUG link lo/hi", np.round(pts.min(0), 4), np.round(pts.max(0), 4), flush=True)
+        print("T9DEBUG handle slab lo/hi", np.round(slab.min(0), 4), np.round(slab.max(0), 4), flush=True)
+        print("T9DEBUG body lo/hi", np.round(body.min(0), 4), np.round(body.max(0), 4), flush=True)
+        for dz in (-0.03, -0.02, 0.0, 0.02, 0.03, 0.05):
+            band = pts[np.abs(pts[:, 2] - (slab[:, 2].mean() + dz)) < 0.008]
+            print("T9DEBUG z band", round(float(slab[:, 2].mean() + dz), 4), "n", len(band), "x min", np.round(band[:, 0].min(), 4) if len(band) else None,
+                  "y range", (np.round(band[:, 1].min(), 3), np.round(band[:, 1].max(), 3)) if len(band) else None, flush=True)
+        for name in ("Drawer002", "Drawer001"):
+            q2 = o.env._link_points_robot(name)
+            print("T9DEBUG", name, "lo/hi", np.round(q2.min(0), 4), np.round(q2.max(0), 4), flush=True)
+        print("T9DEBUG handle_point", np.round(o.env.handle_point("Drawer003"), 4), "travel", round(o.env.drawer_travel("Drawer003"), 4), flush=True)
     bowl = o.env.object_center("bowl")
     inside = o.env.drawer_inside("Drawer003")
     rim = size_of(o, "bowl")[0] / 2 - 0.006
@@ -467,6 +486,16 @@ def plan_T9(o):
     h = o.env.handle_point("Drawer003")
     bar = h[0] - 0.006
     tip2 = lambda x: np.array([x, h[1], 0.777]) - 0.031 * a2
+    if T9_FINISH == "panel":
+        # team 6: the closed fingertips touch only the flat front beside the bar (left-hand side, +y), so nothing can hook
+        # the bar when the hand backs away. Same hand orientation, height, speeds and 1.2 cm press as the default finish.
+        pts = o.env._link_points_robot("Drawer003")
+        fx = pts[:, 0].min()
+        face = pts[pts[:, 0] >= fx + 0.035][:, 0].min()   # flat drawer front, behind the bar
+        ybar = pts[pts[:, 0] < fx + 0.035][:, 1].max()     # +y end of the bar
+        yp = 0.5 * (ybar + pts[:, 1].max())                # middle of the flat strip beside it
+        bar = face
+        tip2 = lambda x: np.array([x, yp, 0.777]) - 0.031 * a2
     yield from o.move(side, tip2(bar - 0.03) + 0.04 * UP, R2, stage="drawer:regrip_pose")
     yield from o.move(side, tip2(bar - 0.03), R2, speed=0.06, stage="drawer:prepush")
     closed_bar = bar + o.env.drawer_travel("Drawer003")
