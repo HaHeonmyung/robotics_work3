@@ -379,9 +379,9 @@ BAR_GAMMA = float(os.environ.get("ORACLE_BAR_GAMMA", 40))
 BAR_XSHIFT = float(os.environ.get("ORACLE_BAR_XSHIFT", -0.008))
 
 
-def pull_drawer(o, side, drawer_body, pull=0.14, side_shift=-0.01, beta=None, gamma=None, stage_prefix=""):
+def pull_drawer(o, side, drawer_body, pull=0.14, side_shift=-0.01, beta=None, gamma=None, stage_prefix="", z_shift=0.0):
     """Grasp the horizontal drawer handle bar and pull straight back (-x)."""
-    h = o.env.handle_point(drawer_body) + np.array([BAR_XSHIFT, side_shift if side == "left" else -side_shift, 0.0])
+    h = o.env.handle_point(drawer_body) + np.array([BAR_XSHIFT, side_shift if side == "left" else -side_shift, z_shift])
     a, R = bar_grasp_frame(o, side, np.radians(BAR_BETA if beta is None else beta), np.radians(BAR_GAMMA if gamma is None else gamma))
     g = h
     yield from o.move(side, g - 0.10 * a + 0.02 * UP, R, stage=stage_prefix + "approach")
@@ -406,10 +406,15 @@ def plan_T4(o):
 T7_CLEAR = np.array([0.30, 0.45, 1.10])  # left TCP pose clear of the fully opened drawer (READY is inside it)
 
 
+T7_BETA = float(os.environ.get("ORACLE_T7_BETA", 40))    # team 6: closing-axis tilt of the T7 drawer grasp (deg); 40 is the course default
+T7_GAMMA = float(os.environ.get("ORACLE_T7_GAMMA", 60))  # team 6: sideways turn of its approach (deg); 60 is the course default
+T7_GRASP_DZ = float(os.environ.get("ORACLE_T7_GRASP_DZ", 0.0))  # team 6: height offset of the T7 drawer grasp point (m); 0 is the course default
+
+
 def plan_T7(o):
     side = "left"
     # open the top drawer fully (a 14 cm bowl only fits in the part in front of the cabinet top)
-    yield from pull_drawer(o, side, "Drawer001", pull=0.225, beta=40, gamma=60, stage_prefix="drawer:")
+    yield from pull_drawer(o, side, "Drawer001", pull=0.225, beta=T7_BETA, gamma=T7_GAMMA, stage_prefix="drawer:", z_shift=T7_GRASP_DZ)
     p = o.desired[side][0]
     yield from o.move(side, np.r_[p[:2], 1.15], stage="drawer:up")
     # pinch the near (-x) rim, fingers tilted 30 deg forward (offline search: >= 0.3 rad joint margin)
