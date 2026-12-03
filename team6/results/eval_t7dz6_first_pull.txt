@@ -1,0 +1,2 @@
+eval_t7dz6_rep1          T7 success 11/50 | first pull >= 15 cm: 17/50 | hand height above handle at close command, median +0.62 cm
+eval_t7dz6_rep2          T7 success 14/50 | first pull >= 15 cm: 18/50 | hand height above handle at close command, median +0.53 cm

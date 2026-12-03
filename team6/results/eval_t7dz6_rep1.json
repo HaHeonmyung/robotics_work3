@@ -1,0 +1,156 @@
+{
+  "tasks": [
+    {
+      "task": "T1",
+      "successes": 39,
+      "episodes": 50,
+      "rate": 0.78,
+      "ci95": [
+        0.6403881114342107,
+        0.8847341739621514
+      ],
+      "wall_minutes": 49.9,
+      "videos": {
+        "success": "T1_success_seed100000.mp4",
+        "failure": "T1_failure_seed100001.mp4"
+      }
+    },
+    {
+      "task": "T2",
+      "successes": 21,
+      "episodes": 50,
+      "rate": 0.42,
+      "ci95": [
+        0.28188224112369753,
+        0.5679395649344342
+      ],
+      "wall_minutes": 114.2,
+      "videos": {
+        "success": "T2_success_seed100000.mp4",
+        "failure": "T2_failure_seed100001.mp4"
+      }
+    },
+    {
+      "task": "T3",
+      "successes": 12,
+      "episodes": 50,
+      "rate": 0.24,
+      "ci95": [
+        0.13060991619745735,
+        0.3816907481040382
+      ],
+      "wall_minutes": 125.2,
+      "videos": {
+        "success": "T3_success_seed100006.mp4",
+        "failure": "T3_failure_seed100000.mp4"
+      }
+    },
+    {
+      "task": "T4",
+      "successes": 33,
+      "episodes": 50,
+      "rate": 0.66,
+      "ci95": [
+        0.5123475122784118,
+        0.7879452865646183
+      ],
+      "wall_minutes": 24.8,
+      "videos": {
+        "success": "T4_success_seed100000.mp4",
+        "failure": "T4_failure_seed100004.mp4"
+      }
+    },
+    {
+      "task": "T5",
+      "successes": 40,
+      "episodes": 50,
+      "rate": 0.8,
+      "ci95": [
+        0.6628168916165122,
+        0.899697762527429
+      ],
+      "wall_minutes": 204.5,
+      "videos": {
+        "success": "T5_success_seed100000.mp4",
+        "failure": "T5_failure_seed100001.mp4"
+      }
+    },
+    {
+      "task": "T6",
+      "successes": 49,
+      "episodes": 50,
+      "rate": 0.98,
+      "ci95": [
+        0.8935304542885001,
+        0.9994937720169592
+      ],
+      "wall_minutes": 16.9,
+      "videos": {
+        "success": "T6_success_seed100000.mp4",
+        "failure": "T6_failure_seed100031.mp4"
+      }
+    },
+    {
+      "task": "T7",
+      "successes": 11,
+      "episodes": 50,
+      "rate": 0.22,
+      "ci95": [
+        0.11526582603784859,
+        0.3596118885657894
+      ],
+      "wall_minutes": 180.5,
+      "videos": {
+        "success": "T7_success_seed100000.mp4",
+        "failure": "T7_failure_seed100001.mp4"
+      }
+    },
+    {
+      "task": "T8",
+      "successes": 38,
+      "episodes": 50,
+      "rate": 0.76,
+      "ci95": [
+        0.6183092518959619,
+        0.8693900838025427
+      ],
+      "wall_minutes": 54.4,
+      "videos": {
+        "success": "T8_success_seed100000.mp4",
+        "failure": "T8_failure_seed100009.mp4"
+      }
+    },
+    {
+      "task": "T9",
+      "successes": 21,
+      "episodes": 50,
+      "rate": 0.42,
+      "ci95": [
+        0.28188224112369753,
+        0.5679395649344342
+      ],
+      "wall_minutes": 516.0,
+      "videos": {
+        "success": "T9_success_seed100003.mp4",
+        "failure": "T9_failure_seed100000.mp4"
+      }
+    },
+    {
+      "task": "T10",
+      "successes": 1,
+      "episodes": 50,
+      "rate": 0.02,
+      "ci95": [
+        0.0005062279830408291,
+        0.1064695457114999
+      ],
+      "wall_minutes": 301.7,
+      "videos": {
+        "success": "T10_success_seed100010.mp4",
+        "failure": "T10_failure_seed100000.mp4"
+      }
+    }
+  ],
+  "macro_average": 0.53,
+  "eval_minutes": 1588.1
+}
