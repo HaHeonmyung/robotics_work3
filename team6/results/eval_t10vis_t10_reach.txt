@@ -1,0 +1,22 @@
+T10 demo objects: ['alphabet_soup', 'tomato_sauce', 'basket', 'butter', 'cream_cheese', 'milk', 'orange_juice'] | ee_pose[0]: [0.3659999966621399, 0.30300000309944153, 0.9539999961853027, 0.0020000000949949026, -0.01899999938905239, 0.3400000035762787, 0.9399999976158142, 0.3659999966621399, -0.30300000309944153, 0.9539999961853027, 0.07999999821186066, 0.010999999940395355, -0.3409999907016754, 0.9369999766349792]
+T10: demos 50, eval episodes with a left close 100 (lifted 54)
+  demo: close step +51.0 [+50.0, +53.0] | reaches grasp height at step +42.0 [+41.0, +44.0] | hand travel start->close (cm) x +13.6 [+12.0, +15.6] y -0.3 [-2.0, +1.7] z -18.9 [-19.0, -18.9] | speed over last 10 steps +1.2 [+1.2, +1.2] cm
+        object minus hand start (cm) x +13.6 [+12.0, +15.6] y -0.3 [-2.0, +1.7] | travel minus that: x -0.0 [-0.0, -0.0] y -0.0 [-0.0, -0.0]
+        travel_x = 1.00 * (object_x - start_x) -0.0 cm
+        travel_y = 1.00 * (object_y - start_y) -0.0 cm
+  eval: close step +45.0 [+44.0, +46.0] | reaches grasp height at step +40.0 [+38.0, +42.0] | hand travel start->close (cm) x +13.4 [+11.8, +15.0] y -0.5 [-1.5, +0.5] z -18.6 [-19.0, -17.7] | speed over last 10 steps +3.8 [+2.7, +4.4] cm
+        object minus hand start (cm) x +12.5 [+10.6, +15.4] y -0.3 [-2.1, +1.1] | travel minus that: x +0.2 [-0.7, +1.6] y -0.3 [-1.8, +1.3]
+        travel_x = 0.41 * (object_x - start_x) +8.1 cm
+        travel_y = 0.20 * (object_y - start_y) -0.8 cm
+  eval hand start (m): [0.366, 0.303, 0.954] std (cm) [0.0, 0.0, 0.0]
+T3 demo objects: ['ketchup', 'basket', 'soup', 'cream_cheese', 'tomato_sauce'] | ee_pose[0]: [0.3659999966621399, 0.30300000309944153, 0.9539999961853027, 0.0020000000949949026, -0.01899999938905239, 0.3400000035762787, 0.9399999976158142, 0.3659999966621399, -0.30300000309944153, 0.9539999961853027, 0.07999999821186066, 0.010999999940395355, -0.3409999907016754, 0.9369999766349792]
+T3: demos 50, eval episodes with a left close 100 (lifted 36)
+  demo: close step +53.5 [+51.0, +60.8] | reaches grasp height at step +44.5 [+42.0, +51.8] | hand travel start->close (cm) x +13.6 [+11.5, +15.5] y +2.0 [+0.7, +3.7] z -10.6 [-10.6, -10.6] | speed over last 10 steps +1.1 [+1.1, +1.1] cm
+        object minus hand start (cm) x +13.6 [+11.5, +15.5] y +2.0 [+0.7, +3.7] | travel minus that: x -0.0 [-0.0, -0.0] y -0.0 [-0.0, -0.0]
+        travel_x = 1.00 * (object_x - start_x) -0.0 cm
+        travel_y = 1.00 * (object_y - start_y) -0.0 cm
+  eval: close step +46.5 [+44.0, +52.0] | reaches grasp height at step +42.0 [+39.0, +45.0] | hand travel start->close (cm) x +13.2 [+11.5, +14.6] y +0.3 [-1.9, +1.6] z -10.1 [-10.7, -8.9] | speed over last 10 steps +3.8 [+2.9, +4.9] cm
+        object minus hand start (cm) x +12.5 [+10.6, +15.4] y +1.7 [-0.1, +3.1] | travel minus that: x +0.5 [-1.1, +1.8] y -1.7 [-5.1, +0.4]
+        travel_x = 0.68 * (object_x - start_x) +4.6 cm
+        travel_y = -0.10 * (object_y - start_y) -0.4 cm
+  eval hand start (m): [0.366, 0.303, 0.954] std (cm) [0.0, 0.0, 0.0]
