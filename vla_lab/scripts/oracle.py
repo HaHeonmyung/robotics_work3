@@ -255,12 +255,14 @@ def vertical(o, side, close):
     return nearest_yaw(o, side, [frame(-UP, close), frame(-UP, -close)])
 
 
-def grasp_top(o, side, obj, R, depth=0.025, clearance=0.10, lift_to=None, stage_prefix=""):
+def grasp_top(o, side, obj, R, depth=0.025, clearance=0.10, lift_to=None, stage_prefix="", pre_wait=0.0):
     """Top-down pinch of an upright object (cans, bottle): TCP `depth` below its top, lift."""
     c = o.env.object_center(obj)
     g = np.array([c[0], c[1], c[3] - depth])
     yield from o.move(side, g + clearance * UP, R, stage=stage_prefix + "approach")
     yield from o.move(side, g, R, speed=0.06, tol=0.005, settle=1.5, stage=stage_prefix + "pregrasp")
+    if pre_wait > 0:
+        yield from o.wait(pre_wait)  # team 6: hold still at the grasp pose before closing
     yield from o.grip(side, True, 1.2, stage=stage_prefix + "grasp")
     top = g[2] + clearance if lift_to is None else lift_to
     yield from o.move(side, np.array([g[0], g[1], top]), R, speed=0.08, stage=stage_prefix + "lift")
@@ -326,11 +328,15 @@ def plan_T3(o):
     yield from o.home(side)
 
 
+T10_PREGRASP_WAIT = float(os.environ.get("ORACLE_T10_PREGRASP_WAIT", 0.0))  # team 6: pause at the grasp pose before closing (s); 0 is the course default
+
+
 def plan_T10(o):
     for side, obj, dy in [("left", "alphabet_soup", 0.035), ("right", "tomato_sauce", -0.035)]:
         basket = o.env.object_center("basket")  # re-read: the first can may have moved the basket
         R = vertical(o, side, [1.0, 0.0, 0.0])
-        yield from grasp_top(o, side, obj, R, depth=0.03, lift_to=basket[3] + size_of(o, obj)[2] + 0.06, stage_prefix=f"{obj}:")
+        yield from grasp_top(o, side, obj, R, depth=0.03, lift_to=basket[3] + size_of(o, obj)[2] + 0.06, stage_prefix=f"{obj}:",
+                             pre_wait=T10_PREGRASP_WAIT)
         yield from basket_drop(o, side, obj, basket, R, dy=dy, stage_prefix=f"{obj}:")
         yield from vertical_retreat(o, side, R, stage=f"{obj}:retreat")
 
