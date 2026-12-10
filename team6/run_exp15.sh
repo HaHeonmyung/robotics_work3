@@ -6,7 +6,7 @@ L=~/vla_lab_runs/exp15; mkdir -p $L
 P=~/vla_lab_runs/smolvla_h100k/checkpoints/last/pretrained_model
 stamp(){ echo "$(date +%F_%T) $*" >> $L/progress.txt; }
 stamp "exp15 waiting for exp14 and exp16"
-until grep -q "EXP14_DONE|STOP" ~/vla_lab_runs/exp14/progress.txt && grep -qs "EXP16_DONE|STOP" ~/vla_lab_runs/exp16/progress.txt; do sleep 120; done
+until grep -qE "EXP14_DONE|STOP" ~/vla_lab_runs/exp14/progress.txt && grep -qsE "EXP16_DONE|STOP" ~/vla_lab_runs/exp16/progress.txt; do sleep 120; done
 stamp "exp15 start"
 [ -d $P ] || { stamp "STOP: no checkpoint"; exit 1; }
 python vla_lab/scripts/vram_monitor.py --out $L/vram_eval.csv > /dev/null 2>&1 &
