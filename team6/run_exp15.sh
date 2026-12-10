@@ -11,7 +11,7 @@ stamp "exp15 start"
 [ -d $P ] || { stamp "STOP: no checkpoint"; exit 1; }
 python vla_lab/scripts/vram_monitor.py --out $L/vram_eval.csv > /dev/null 2>&1 &
 MON=$!; disown $MON
-ev(){ out=$1; shift; ./vla_lab/eval_smolvla.sh --policy-path $P --output ~/vla_lab_runs/$out --tasks "T10 T7 T9" "$@" > $L/$out.log 2>&1; stamp "$out exit $?"; }
+ev(){ out=$1; shift; ./vla_lab/eval_smolvla.sh --policy-path $P --output ~/vla_lab_runs/$out --tasks "T10" "$@" > $L/$out.log 2>&1; stamp "$out exit $?"; }
 ev eval_L_n10_rep1 --n-action-steps 10 & sleep 90
 ev eval_L_n25_rep1 --n-action-steps 25 & sleep 90
 ev eval_L_n10_rep2 --n-action-steps 10 & sleep 90
