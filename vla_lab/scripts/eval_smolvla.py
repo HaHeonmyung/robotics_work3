@@ -32,6 +32,9 @@ p.add_argument("--n-action-steps", type=int, help="execute this many actions of 
 p.add_argument("--blend-steps", type=int, default=0,
                help="team 6: after re-planning, cross-fade the arm joint targets from the unused part of the previous chunk "
                     "into the new chunk over this many steps (0 = off; needs n_action_steps + blend_steps <= chunk size)")
+p.add_argument("--avg-samples", type=int, default=1,
+               help="team 6: at every re-plan draw this many action chunks from the same observation (different flow-matching noise) "
+                    "and execute their mean; gripper commands follow the majority (1 = off)")
 a = p.parse_args()
 
 seeds = json.loads((a.seeds_dir / f"{a.task}.json").read_text())["seeds"][: a.episodes]
@@ -72,7 +75,7 @@ def blended_action(batch):
     n = policy.config.n_action_steps
     if blend["chunk"] is None or blend["pos"] >= n:
         tail = None if blend["chunk"] is None else blend["chunk"][n:n + a.blend_steps].copy()
-        blend["chunk"] = post(policy.predict_action_chunk(pre(batch)))[0].float().cpu().numpy()
+        blend["chunk"] = np.mean([post(policy.predict_action_chunk(pre(dict(batch))))[0].float().cpu().numpy() for _ in range(a.avg_samples)], axis=0)
         if tail is not None:
             for j in range(len(tail)):
                 w = (j + 1) / (len(tail) + 1)
@@ -83,7 +86,7 @@ def blended_action(batch):
 
 
 print(f"POLICY {a.policy_path} loaded in {time.monotonic() - t_load:.1f} s; chunk {policy.config.chunk_size}, "
-      f"n_action_steps {policy.config.n_action_steps}; blend_steps {a.blend_steps}; horizon {horizon} steps", flush=True)
+      f"n_action_steps {policy.config.n_action_steps}; blend_steps {a.blend_steps}; avg_samples {a.avg_samples}; horizon {horizon} steps", flush=True)
 
 
 def observation():
@@ -150,7 +153,7 @@ for i, seed in enumerate(seeds):
         batch, q = observation()
         trace.append(trace_row(q))
         with torch.inference_mode():
-            act = blended_action(batch) if a.blend_steps else post(policy.select_action(pre(batch))).float().cpu().numpy()
+            act = blended_action(batch) if a.blend_steps or a.avg_samples > 1 else post(policy.select_action(pre(batch))).float().cpu().numpy()
         act = act.reshape(-1)
         actions.append(act.tolist())
         env.target[arm_idx] = act[:14]
