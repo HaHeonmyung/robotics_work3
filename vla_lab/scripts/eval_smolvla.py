@@ -29,6 +29,9 @@ p.add_argument("--horizons", type=Path, default=paths.ROOT / "vla_lab/eval_horiz
 p.add_argument("--device", default="cuda")
 p.add_argument("--no-video", action="store_true", help="do not keep one success and one failure video")
 p.add_argument("--n-action-steps", type=int, help="execute this many actions of each 50-step chunk before re-planning (default: checkpoint config)")
+p.add_argument("--blend-steps", type=int, default=0,
+               help="team 6: after re-planning, cross-fade the arm joint targets from the unused part of the previous chunk "
+                    "into the new chunk over this many steps (0 = off; needs n_action_steps + blend_steps <= chunk size)")
 a = p.parse_args()
 
 seeds = json.loads((a.seeds_dir / f"{a.task}.json").read_text())["seeds"][: a.episodes]
@@ -59,8 +62,28 @@ if a.n_action_steps:
     policy.config.n_action_steps = a.n_action_steps
 pre, post = make_pre_post_processors(policy.config, pretrained_path=str(a.policy_path),
                                      preprocessor_overrides={"device_processor": {"device": a.device}})
+assert 0 <= a.blend_steps <= policy.config.chunk_size - policy.config.n_action_steps, "blend_steps does not fit in the chunk"
+blend = {"chunk": None, "pos": 0}
+
+
+def blended_action(batch):
+    """Same as select_action, except that the first blend_steps arm targets of a new chunk are cross-faded
+    from the actions the previous chunk had planned for the same time steps. Gripper commands are not blended."""
+    n = policy.config.n_action_steps
+    if blend["chunk"] is None or blend["pos"] >= n:
+        tail = None if blend["chunk"] is None else blend["chunk"][n:n + a.blend_steps].copy()
+        blend["chunk"] = post(policy.predict_action_chunk(pre(batch)))[0].float().cpu().numpy()
+        if tail is not None:
+            for j in range(len(tail)):
+                w = (j + 1) / (len(tail) + 1)
+                blend["chunk"][j, :14] = (1 - w) * tail[j, :14] + w * blend["chunk"][j, :14]
+        blend["pos"] = 0
+    blend["pos"] += 1
+    return blend["chunk"][blend["pos"] - 1]
+
+
 print(f"POLICY {a.policy_path} loaded in {time.monotonic() - t_load:.1f} s; chunk {policy.config.chunk_size}, "
-      f"n_action_steps {policy.config.n_action_steps}; horizon {horizon} steps", flush=True)
+      f"n_action_steps {policy.config.n_action_steps}; blend_steps {a.blend_steps}; horizon {horizon} steps", flush=True)
 
 
 def observation():
@@ -111,6 +134,7 @@ for i, seed in enumerate(seeds):
     env.reset(seed)
     marks = landmarks()
     policy.reset()
+    blend["chunk"] = None
     torch.manual_seed(seed)
     writer = None
     if not a.no_video and (kept["success"] is None or kept["failure"] is None):
@@ -126,8 +150,8 @@ for i, seed in enumerate(seeds):
         batch, q = observation()
         trace.append(trace_row(q))
         with torch.inference_mode():
-            act = post(policy.select_action(pre(batch)))
-        act = act.float().cpu().numpy().reshape(-1)
+            act = blended_action(batch) if a.blend_steps else post(policy.select_action(pre(batch))).float().cpu().numpy()
+        act = act.reshape(-1)
         actions.append(act.tolist())
         env.target[arm_idx] = act[:14]
         env.grip_open["right"], env.grip_open["left"] = bool(act[14] > 0.5), bool(act[15] > 0.5)
