@@ -1,0 +1,21 @@
+{
+  "tasks": [
+    {
+      "task": "T10",
+      "successes": 38,
+      "episodes": 50,
+      "rate": 0.76,
+      "ci95": [
+        0.6183092518959619,
+        0.8693900838025427
+      ],
+      "wall_minutes": 150.9,
+      "videos": {
+        "success": "T10_success_seed100000.mp4",
+        "failure": "T10_failure_seed100007.mp4"
+      }
+    }
+  ],
+  "macro_average": 0.76,
+  "eval_minutes": 150.9
+}

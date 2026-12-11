@@ -1,0 +1,12 @@
+task | eval: accel mm, speed mm, accel/speed | demo: accel, speed, ratio | action step: at chunk boundary / elsewhere (rad, arm joints) | success vs fail accel
+keys ['actions', 'trace', 'landmarks', 'success'] actions (264, 16) trace keys ['tcp_left', 'tcp_right', 'open_right', 'open_left', 'bowl', 'plate']
+T1   |  3.29  6.10  0.54 |  1.50  5.97  0.25 | 0.0316 / 0.0241 | ok  3.29 (n=88) fail  3.24 (n=12)
+T2   |  2.88  5.39  0.54 |  0.59  4.58  0.13 | 0.0459 / 0.0184 | ok  2.84 (n=62) fail  2.99 (n=38)
+T3   |  3.72  5.54  0.67 |  0.68  4.68  0.15 | 0.0527 / 0.0126 | ok  3.52 (n=29) fail  3.81 (n=71)
+T4   |  2.52  5.30  0.48 |  0.56  4.66  0.12 | 0.0307 / 0.0184 | ok  2.51 (n=75) fail  2.58 (n=25)
+T5   |  3.93  6.17  0.64 |  1.15  4.94  0.23 | 0.0524 / 0.0296 | ok  3.92 (n=92) fail  4.06 (n=8)
+T6   |  3.20  5.99  0.53 |  1.28  5.30  0.24 | 0.0392 / 0.0264 | ok  3.20 (n=100) fail   nan (n=0)
+T7   |  2.55  4.84  0.53 |  0.57  4.22  0.14 | 0.0470 / 0.0210 | ok  2.56 (n=59) fail  2.54 (n=41)
+T8   |  3.36  6.36  0.53 |  1.07  5.70  0.19 | 0.0281 / 0.0229 | ok  3.35 (n=94) fail  3.56 (n=6)
+T9   |  2.80  5.15  0.54 |  1.04  4.70  0.22 | 0.0480 / 0.0212 | ok  2.76 (n=77) fail  3.05 (n=23)
+T10  |  3.32  5.74  0.58 |  0.70  5.10  0.14 | 0.0722 / 0.0208 | ok  3.15 (n=40) fail  3.57 (n=60)

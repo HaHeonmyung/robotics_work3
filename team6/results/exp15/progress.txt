@@ -1,0 +1,10 @@
+2026-12-10_19:09:46 exp15 waiting for exp14
+2026-12-10_19:29:23 exp15 waiting for exp14 and exp16
+2026-12-11_04:04:40 restarted without waiting for exp16: GPU idle while exp16 rep1 finishes T5 with one process
+2026-12-11_04:04:40 exp15 waiting for exp14 and exp16
+2026-12-11_04:04:40 exp15 start
+2026-12-11_06:29:28 eval_L_n25_rep1 exit 0
+2026-12-11_06:40:25 eval_L_n25_rep2 exit 0
+2026-12-11_11:15:01 eval_L_n10_rep1 exit 0
+2026-12-11_13:17:33 eval_L_n10_rep2 exit 0
+2026-12-11_13:17:37 EXP15_DONE

@@ -1,0 +1,9 @@
+2026-12-10_19:29:23 exp16 start
+2026-12-10_19:29:23 one repeat at a time (free 25 GB)
+2026-12-11_02:09:42 eval_H_avg8_rep1 c exit 0
+2026-12-11_03:00:45 eval_H_avg8_rep1 b exit 0
+2026-12-11_07:10:24 eval_H_avg8_rep1 a exit 0
+2026-12-11_12:04:23 eval_H_avg8_rep2 c exit 0
+2026-12-11_12:50:08 eval_H_avg8_rep2 b exit 0
+2026-12-11_17:39:15 eval_H_avg8_rep2 a exit 0
+2026-12-11_17:39:24 EXP16_DONE
