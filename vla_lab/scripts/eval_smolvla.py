@@ -35,6 +35,9 @@ p.add_argument("--blend-steps", type=int, default=0,
 p.add_argument("--avg-samples", type=int, default=1,
                help="team 6: at every re-plan draw this many action chunks from the same observation (different flow-matching noise) "
                     "and execute their mean; gripper commands follow the majority (1 = off)")
+p.add_argument("--noise-scale", type=float,
+               help="team 6: multiply the flow-matching start noise by this factor (0 = start every chunk from the zero vector, "
+                    "one deterministic sample; default: normal sampling)")
 a = p.parse_args()
 
 seeds = json.loads((a.seeds_dir / f"{a.task}.json").read_text())["seeds"][: a.episodes]
@@ -69,13 +72,21 @@ assert 0 <= a.blend_steps <= policy.config.chunk_size - policy.config.n_action_s
 blend = {"chunk": None, "pos": 0}
 
 
+def start_noise():
+    """None = the policy draws its own noise. With --noise-scale the same kind of noise is drawn here and scaled."""
+    if a.noise_scale is None:
+        return None
+    c = policy.config
+    return a.noise_scale * policy.model.sample_noise((1, c.chunk_size, c.max_action_dim), a.device)
+
+
 def blended_action(batch):
     """Same as select_action, except that the first blend_steps arm targets of a new chunk are cross-faded
     from the actions the previous chunk had planned for the same time steps. Gripper commands are not blended."""
     n = policy.config.n_action_steps
     if blend["chunk"] is None or blend["pos"] >= n:
         tail = None if blend["chunk"] is None else blend["chunk"][n:n + a.blend_steps].copy()
-        blend["chunk"] = np.mean([post(policy.predict_action_chunk(pre(dict(batch))))[0].float().cpu().numpy() for _ in range(a.avg_samples)], axis=0)
+        blend["chunk"] = np.mean([post(policy.predict_action_chunk(pre(dict(batch)), noise=start_noise()))[0].float().cpu().numpy() for _ in range(a.avg_samples)], axis=0)
         if tail is not None:
             for j in range(len(tail)):
                 w = (j + 1) / (len(tail) + 1)
@@ -86,7 +97,7 @@ def blended_action(batch):
 
 
 print(f"POLICY {a.policy_path} loaded in {time.monotonic() - t_load:.1f} s; chunk {policy.config.chunk_size}, "
-      f"n_action_steps {policy.config.n_action_steps}; blend_steps {a.blend_steps}; avg_samples {a.avg_samples}; horizon {horizon} steps", flush=True)
+      f"n_action_steps {policy.config.n_action_steps}; blend_steps {a.blend_steps}; avg_samples {a.avg_samples}; noise_scale {a.noise_scale}; horizon {horizon} steps", flush=True)
 
 
 def observation():
@@ -153,7 +164,7 @@ for i, seed in enumerate(seeds):
         batch, q = observation()
         trace.append(trace_row(q))
         with torch.inference_mode():
-            act = blended_action(batch) if a.blend_steps or a.avg_samples > 1 else post(policy.select_action(pre(batch))).float().cpu().numpy()
+            act = blended_action(batch) if a.blend_steps or a.avg_samples > 1 or a.noise_scale is not None else post(policy.select_action(pre(batch))).float().cpu().numpy()
         act = act.reshape(-1)
         actions.append(act.tolist())
         env.target[arm_idx] = act[:14]
