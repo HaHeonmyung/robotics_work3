@@ -1,0 +1,10 @@
+2026-12-12_04:43:32 exp19 start
+2026-12-12_04:55:39 eval_H_avg16_t7910_rep2 exit 1
+2026-12-12_05:10:57 eval_H_avg16_t7910_rep2 rerun: first start crashed while loading the policy (segmentation fault, no episode run)
+2026-12-12_23:12:44 eval_H_avg4_t7910_rep1 exit 0
+2026-12-12_23:29:37 eval_H_avg4_t7910_rep2 exit 0
+2026-12-13_00:24:34 eval_H_avg2_t7910_rep1 exit 0
+2026-12-13_00:45:33 eval_H_avg16_t7910_rep2 rerun exit 0
+2026-12-13_01:16:01 eval_H_avg2_t7910_rep2 exit 0
+2026-12-13_01:54:05 eval_H_avg16_t7910_rep1 exit 0
+2026-12-13_01:54:16 EXP19_DONE
