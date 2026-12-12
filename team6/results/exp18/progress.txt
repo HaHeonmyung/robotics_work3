@@ -1,0 +1,9 @@
+2026-12-11_19:14:09 exp18 start
+2026-12-11_19:14:09 both repeats together (free 46 GB)
+2026-12-12_01:40:54 eval_H_avg8_n25_rep1 c exit 0
+2026-12-12_01:52:19 eval_H_avg8_n25_rep2 c exit 0
+2026-12-12_03:46:30 eval_H_avg8_n25_rep1 b exit 0
+2026-12-12_04:56:03 eval_H_avg8_n25_rep2 b exit 0
+2026-12-12_09:19:16 eval_H_avg8_n25_rep1 a exit 0
+2026-12-12_09:22:04 eval_H_avg8_n25_rep2 a exit 0
+2026-12-12_09:22:15 EXP18_DONE
