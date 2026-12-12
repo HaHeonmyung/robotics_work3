@@ -1,0 +1,14 @@
+2026-12-12_23:20:21 exp21 start
+2026-12-12_23:20:21 launch rep1 a (T1 T6 T5) free 19533 MiB
+2026-12-12_23:22:51 launch rep2 a (T1 T6 T5) free 14255 MiB
+2026-12-12_23:25:21 launch rep1 b (T2 T4) free 8528 MiB
+2026-12-12_23:29:51 launch rep2 b (T2 T4) free 8726 MiB
+2026-12-13_00:25:22 launch rep1 c (T3 T8) free 9272 MiB
+2026-12-13_00:45:52 launch rep2 c (T3 T8) free 9077 MiB
+2026-12-13_03:10:22 eval_K_avg8_rest_rep1 b exit 0
+2026-12-13_03:10:41 eval_K_avg8_rest_rep2 b exit 0
+2026-12-13_04:21:33 eval_K_avg8_rest_rep1 c exit 0
+2026-12-13_04:30:29 eval_K_avg8_rest_rep2 c exit 0
+2026-12-13_05:42:12 eval_K_avg8_rest_rep1 a exit 0
+2026-12-13_05:52:19 eval_K_avg8_rest_rep2 a exit 0
+2026-12-13_05:52:20 EXP21_DONE
