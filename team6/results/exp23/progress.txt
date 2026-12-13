@@ -1,0 +1,14 @@
+2026-12-13_11:26:00 exp23 start
+2026-12-13_11:26:00 launch rep1 a (T1 T6 T5) free 26528 MiB
+2026-12-13_11:28:30 launch rep2 a (T1 T6 T5) free 21130 MiB
+2026-12-13_11:31:00 launch rep1 b (T2 T4) free 15751 MiB
+2026-12-13_11:33:30 launch rep2 b (T2 T4) free 10210 MiB
+2026-12-13_13:36:32 eval_H_noise0_rest_rep1 b exit 0
+2026-12-13_13:37:03 launch rep1 c (T3 T8) free 10215 MiB
+2026-12-13_13:38:30 eval_H_noise0_rest_rep2 b exit 0
+2026-12-13_13:39:33 launch rep2 c (T3 T8) free 9960 MiB
+2026-12-13_16:26:37 eval_H_noise0_rest_rep1 a exit 0
+2026-12-13_16:35:10 eval_H_noise0_rest_rep2 a exit 0
+2026-12-13_16:49:48 eval_H_noise0_rest_rep2 c exit 0
+2026-12-13_17:01:38 eval_H_noise0_rest_rep1 c exit 0
+2026-12-13_17:01:40 EXP23_DONE

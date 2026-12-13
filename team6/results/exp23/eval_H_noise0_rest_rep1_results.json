@@ -1,0 +1,111 @@
+{
+  "tasks": [
+    {
+      "task": "T1",
+      "successes": 42,
+      "episodes": 50,
+      "rate": 0.84,
+      "ci95": [
+        0.7088736934048891,
+        0.9282992328167138
+      ],
+      "wall_minutes": 60.0,
+      "videos": {
+        "success": "T1_success_seed100000.mp4",
+        "failure": "T1_failure_seed100008.mp4"
+      }
+    },
+    {
+      "task": "T2",
+      "successes": 32,
+      "episodes": 50,
+      "rate": 0.64,
+      "ci95": [
+        0.4919313522856012,
+        0.7708429331794127
+      ],
+      "wall_minutes": 94.3,
+      "videos": {
+        "success": "T2_success_seed100000.mp4",
+        "failure": "T2_failure_seed100001.mp4"
+      }
+    },
+    {
+      "task": "T3",
+      "successes": 10,
+      "episodes": 50,
+      "rate": 0.2,
+      "ci95": [
+        0.10030223747257107,
+        0.33718310838348775
+      ],
+      "wall_minutes": 134.5,
+      "videos": {
+        "success": "T3_success_seed100001.mp4",
+        "failure": "T3_failure_seed100000.mp4"
+      }
+    },
+    {
+      "task": "T4",
+      "successes": 39,
+      "episodes": 50,
+      "rate": 0.78,
+      "ci95": [
+        0.6403881114342107,
+        0.8847341739621514
+      ],
+      "wall_minutes": 30.5,
+      "videos": {
+        "success": "T4_success_seed100001.mp4",
+        "failure": "T4_failure_seed100000.mp4"
+      }
+    },
+    {
+      "task": "T5",
+      "successes": 50,
+      "episodes": 50,
+      "rate": 1.0,
+      "ci95": [
+        0.9288782635358024,
+        1.0
+      ],
+      "wall_minutes": 215.0,
+      "videos": {
+        "success": "T5_success_seed100000.mp4",
+        "failure": null
+      }
+    },
+    {
+      "task": "T6",
+      "successes": 49,
+      "episodes": 50,
+      "rate": 0.98,
+      "ci95": [
+        0.8935304542885001,
+        0.9994937720169592
+      ],
+      "wall_minutes": 24.4,
+      "videos": {
+        "success": "T6_success_seed100000.mp4",
+        "failure": "T6_failure_seed100018.mp4"
+      }
+    },
+    {
+      "task": "T8",
+      "successes": 43,
+      "episodes": 50,
+      "rate": 0.86,
+      "ci95": [
+        0.7326039975029917,
+        0.9418082996596279
+      ],
+      "wall_minutes": 69.3,
+      "videos": {
+        "success": "T8_success_seed100000.mp4",
+        "failure": "T8_failure_seed100020.mp4"
+      }
+    }
+  ],
+  "macro_average": 0.7571428571428571,
+  "eval_minutes": 628.0
+}
