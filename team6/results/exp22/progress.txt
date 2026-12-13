@@ -1,0 +1,6 @@
+2026-12-13_05:54:13 exp22 start
+2026-12-13_18:58:36 eval_H_noise0_t7910_rep1 exit 0
+2026-12-13_19:06:40 eval_H_noise0_t7910_rep2 exit 0
+2026-12-13_19:47:53 eval_H_noise05_t7910_rep2 exit 0
+2026-12-13_20:16:14 eval_H_noise05_t7910_rep1 exit 0
+2026-12-13_20:16:21 EXP22_DONE
