@@ -15,6 +15,15 @@
 
 비교(같은 공개 seed, 2회 반복): 조교 baseline 286 → 결함을 고친 데이터 25,000 step 299·306 → 같은 모델에 표본 8개 평균 350·366 → 50,000 step 369·358 → 50,000 step + 표본 8개 평균 426·419.
 
+## 최종 가중치로 바로 평가
+
+최종 가중치 1개는 이 저장소 Releases 의 `final` 에 `smolvla_h50k_pretrained_model.zip` 으로 올려 둔다(906,744,907 byte, sha256 `4c5ea866f87cd201e83d3bcd2e1e481472aaab50965c9d09833357cffd0809a1`). 저장소 루트에서:
+
+```bash
+unzip smolvla_h50k_pretrained_model.zip -d final_weights          # final_weights/pretrained_model/ 이 생긴다
+./vla_lab/eval_smolvla.sh --policy-path final_weights/pretrained_model --output ~/vla_lab_runs/eval_final --avg-samples 8
+```
+
 ## 재현 순서
 
 환경 설치와 에셋은 [vla_lab/README.md](../vla_lab/README.md)와 학생용 매뉴얼을 따른다. 아래 명령은 저장소 루트에서 실행한다. `DS=~/datasets/vla_lab`.
