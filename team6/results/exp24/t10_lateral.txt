@@ -1,0 +1,6 @@
+episodes with a left close 100, lifted 78, success 55, close step median 45
+travel_y = 0.31 * (object_y - start_y)
+|lateral error| 0-1 cm: 43 episodes, lifted 43
+|lateral error| 1-2 cm: 35 episodes, lifted 24
+|lateral error| 2-3 cm: 8 episodes, lifted 5
+|lateral error| 3-100 cm: 14 episodes, lifted 6

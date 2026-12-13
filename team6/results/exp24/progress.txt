@@ -1,0 +1,14 @@
+2026-12-13_19:30:09 exp24 start
+2026-12-13_19:30:09 launch rep1 a (T9 T1 T6 T5) free 37144 MiB
+2026-12-13_19:32:40 launch rep2 a (T9 T1 T6 T5) free 31597 MiB
+2026-12-13_19:35:10 launch rep1 b (T10 T2 T4) free 26061 MiB
+2026-12-13_19:37:40 launch rep2 b (T10 T2 T4) free 20266 MiB
+2026-12-13_19:40:10 launch rep1 c (T7 T3 T8) free 14472 MiB
+2026-12-13_19:42:40 launch rep2 c (T7 T3 T8) free 8740 MiB
+2026-12-14_00:27:30 eval_K_noise0_rep1 b exit 0
+2026-12-14_00:51:13 eval_K_noise0_rep2 b exit 0
+2026-12-14_00:53:41 eval_K_noise0_rep2 c exit 0
+2026-12-14_01:02:58 eval_K_noise0_rep1 c exit 0
+2026-12-14_04:25:43 eval_K_noise0_rep2 a exit 0
+2026-12-14_04:28:29 eval_K_noise0_rep1 a exit 0
+2026-12-14_04:28:32 EXP24_DONE
