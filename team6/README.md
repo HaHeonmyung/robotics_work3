@@ -24,6 +24,8 @@ unzip smolvla_h50k_pretrained_model.zip -d final_weights          # final_weight
 ./vla_lab/eval_smolvla.sh --policy-path final_weights/pretrained_model --output ~/vla_lab_runs/eval_final --avg-samples 8
 ```
 
+새로 받은 폴더에서 위 명령이 도는 것을 확인했다(2026-12-13, T6·T1 5회씩 10/10 성공). 로봇·장면 에셋 폴더(`rby1-sim-isaac` 등)는 수업 README 의 폴더 구성대로 저장소와 같은 상위 폴더에 있어야 하며, 다른 곳에 있으면 `RBY1_REPOS_ROOT=<에셋 상위 폴더>` 를 명령 앞에 붙인다.
+
 ## 재현 순서
 
 환경 설치와 에셋은 [vla_lab/README.md](../vla_lab/README.md)와 학생용 매뉴얼을 따른다. 아래 명령은 저장소 루트에서 실행한다. `DS=~/datasets/vla_lab`.
