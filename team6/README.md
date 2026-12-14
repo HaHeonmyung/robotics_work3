@@ -7,7 +7,7 @@
 | 항목 | 값 |
 |---|---|
 | 출발 모델 | `lerobot/smolvla_base` |
-| 시범 | 500개 (task 당 50개, 학습 seed 0~49) |
+| 시범 | 500개 (task 당 50개, 초기 배치 seed 0~54 범위의 성공 시범) |
 | 학습 | 50,000 step, batch 16, seed 1000, 학습률 감쇠 50,000 step. 3시간 54분, 학습 프로세스 VRAM 최대 6,820 MiB |
 | 추론 설정 | `--avg-samples 8` (재계획마다 행동 표본 8개의 평균을 실행), 재계획 주기는 기본 50 step |
 | 평가 VRAM | 프로세스당 최대 6,053 MiB |
@@ -17,14 +17,18 @@
 
 ## 최종 가중치로 바로 평가
 
-최종 가중치 1개는 이 저장소 Releases 의 `final` 에 `smolvla_h50k_pretrained_model.zip` 으로 올려 둔다(906,744,907 byte, sha256 `4c5ea866f87cd201e83d3bcd2e1e481472aaab50965c9d09833357cffd0809a1`). 저장소 루트에서:
+최종 가중치 1개(`pretrained_model` 폴더만)는 Git LFS 로 이 저장소의 `final_weights/pretrained_model/` 에 들어 있다. `model.safetensors` 는 906,712,520 byte 다. **평가는 이 저장소 안에서 실행한다**(`--avg-samples` 는 이 저장소의 `vla_lab/scripts/eval_smolvla.py` 에 추가한 추론 옵션이며, 장면·성공 판정·최대 step 은 바꾸지 않았다).
 
 ```bash
-unzip smolvla_h50k_pretrained_model.zip -d final_weights          # final_weights/pretrained_model/ 이 생긴다
+git lfs install
+git clone -b team6/vla-project https://github.com/HaHeonmyung/robotics_work3.git
+cd robotics_work3            # 이미 받았는데 model.safetensors 가 수백 byte 짜리 텍스트라면: git lfs pull
 ./vla_lab/eval_smolvla.sh --policy-path final_weights/pretrained_model --output ~/vla_lab_runs/eval_final --avg-samples 8
 ```
 
-새로 받은 폴더에서 위 명령이 도는 것을 확인했다(2026-12-13, T6·T1 5회씩 10/10 성공). 로봇·장면 에셋 폴더(`rby1-sim-isaac` 등)는 수업 README 의 폴더 구성대로 저장소와 같은 상위 폴더에 있어야 하며, 다른 곳에 있으면 `RBY1_REPOS_ROOT=<에셋 상위 폴더>` 를 명령 앞에 붙인다.
+Git LFS 로 받을 수 없을 때의 예비: 같은 가중치가 Releases 의 `final` 에 `smolvla_h50k_pretrained_model.zip` 으로도 있다(906,744,907 byte, sha256 `4c5ea866f87cd201e83d3bcd2e1e481472aaab50965c9d09833357cffd0809a1`). `unzip -o smolvla_h50k_pretrained_model.zip -d final_weights` 로 풀면 같은 경로가 된다.
+
+새로 받은 폴더에서 위 평가 명령이 도는 것을 확인했다(2026-12-13, T6·T1 5회씩 10/10 성공). 로봇·장면 에셋 폴더(`rby1-sim-isaac` 등)는 수업 README 의 폴더 구성대로 저장소와 같은 상위 폴더에 있어야 하며, 다른 곳에 있으면 `RBY1_REPOS_ROOT=<에셋 상위 폴더>` 를 명령 앞에 붙인다.
 
 ## 재현 순서
 
