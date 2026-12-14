@@ -28,7 +28,7 @@ cd robotics_work3            # 이미 받았는데 model.safetensors 가 수백 
 
 Git LFS 로 받을 수 없을 때의 예비: 같은 가중치가 Releases 의 `final` 에 `smolvla_h50k_pretrained_model.zip` 으로도 있다(906,744,907 byte, sha256 `4c5ea866f87cd201e83d3bcd2e1e481472aaab50965c9d09833357cffd0809a1`). `unzip -o smolvla_h50k_pretrained_model.zip -d final_weights` 로 풀면 같은 경로가 된다.
 
-새로 받은 폴더에서 위 평가 명령이 도는 것을 확인했다(2026-12-13, T6·T1 5회씩 10/10 성공). 로봇·장면 에셋 폴더(`rby1-sim-isaac` 등)는 수업 README 의 폴더 구성대로 저장소와 같은 상위 폴더에 있어야 하며, 다른 곳에 있으면 `RBY1_REPOS_ROOT=<에셋 상위 폴더>` 를 명령 앞에 붙인다.
+새로 받은 폴더에서 위 평가 명령이 도는 것을 확인했다(2026-12-14, 로그인 없이 위 순서대로 받아 T6 3회 3/3 성공. 받은 model.safetensors 의 sha256 은 88b85f746596d88b384546c152725bfa270dac69b367792a08febc81d104f56f 로 학습 결과와 같다). 로봇·장면 에셋 폴더(`rby1-sim-isaac` 등)는 수업 README 의 폴더 구성대로 저장소와 같은 상위 폴더에 있어야 하며, 다른 곳에 있으면 `RBY1_REPOS_ROOT=<에셋 상위 폴더>` 를 명령 앞에 붙인다.
 
 ## 재현 순서
 
