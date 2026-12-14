@@ -1,0 +1,4 @@
+2026-12-14_04:29:42 exp25 start
+2026-12-14_04:29:42 fresh folder at b8cf1da
+2026-12-14_19:47:32 eval_final_full exit 0
+2026-12-14_19:47:33 EXP25_DONE
