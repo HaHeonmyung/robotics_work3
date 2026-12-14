@@ -936,3 +936,14 @@ L의 task별 성공(rep1/rep2): T1 47/47, T2 34/35, T3 17/20, T4 46/48, T5 48/50
 - VRAM: 평가 프로세스 최대 5,983 MiB (nvidia-smi 의 프로세스별 사용량, 1초 간격).
 - 그 뒤 가중치를 Git LFS 로 저장소에 넣었다(커밋 5de4d3c). 로그인 없이 새로 받은 `final_weights/pretrained_model` 은 학습 결과 폴더와 파일 단위로 같고(model.safetensors sha256 88b85f74…), 그 폴더에서 T6 3회 3/3 성공을 확인했다. 이번 전체 평가는 같은 가중치를 Release zip 에서 푼 것으로 돌렸다.
 - 제출 명령 확정: `./vla_lab/eval_smolvla.sh --policy-path final_weights/pretrained_model --output ~/vla_lab_runs/eval_final --avg-samples 8` (이 저장소 안에서 실행).
+
+## 66. 실험 26 사전 등록: 시간축으로 부드러운 시작 잡음 (σ=4 step) 으로 학습한 모델 (2026-12-14 21:16 사전 등록)
+
+- 출처: 조원이 만든 방법과 코드(smooth_noise 묶음, 12/14 전달). 새 파일 7개로만 추가했고 기존 파일은 고치지 않았다: `vla_lab/scripts/smooth_noise.py`, `smooth_noise_selftest.py`, `train_smooth_noise_experiment.py`, `eval_smooth_noise_experiment.py`, `jitter_metric.py`, `vla_lab/train_smooth_noise_experiment.sh`, `vla_lab/eval_smooth_noise.sh`.
+- 조원의 진단: 흐름 정합의 시작 잡음이 step 마다 독립이라, 10단계 적분으로 다 지워지지 않은 잡음이 팔 명령의 step 간 지그재그로 남는다(방향 전환 비율 VLA 17~21%, 오라클 시범 0.1% 이하). 조원 쪽 결과(원본 데이터, 25k, 표본 1개): 방향 전환 T2 17.0 → 1.0%, T3 21.4 → 1.3%, 성공 T2 24.5 → 32, T3 14.5 → 10 (1회).
+- 가설 H26: 최종 모델 K 와 같은 조건에서 시작 잡음만 시간축으로 평활한 가우시안(σ=4 step, 분산 1 유지)으로 바꿔 학습·평가하면, 표본 8개 평균과 함께 써도 전체 성공 수가 오른다. 우리 쪽 근거: 표본 평균의 이득이 시작 잡음의 흩어짐을 줄이는 데서 왔다(53·60절).
+- 바꾸는 것 하나: `VLAFlowMatching.sample_noise` (학습과 평가 모두 같은 σ=4). 그 밖은 K 와 같다: 데이터 `RBY1-T1-T10-vis-T9panel` 500개, smolvla_base, 50,000 step, 감쇠 50,000, batch 16, seed 1000, 마지막 체크포인트, 평가 `--avg-samples 8`, 주기 50, 공개 seed 50개 × 10 task, 2회.
+- 사전 점검(완료): 자가 점검 PASS(표준편차 1.006, lag-1 상관 0.985). 30 step 시험 학습에서 `SMOOTH_NOISE_USED first call shape=(16, 50, 32)`, PyTorch 예약 6.12 GB. 평가의 표본 평균은 `predict_action_chunk(..., noise=None)` 을 8번 부르므로 `sample_noise` 를 거친다(평가 로그의 `SMOOTH_NOISE_USED` 로 다시 확인한다).
+- 판정(K + 표본 8개 평균의 세 반복 426·419·418, 평균 421 과 비교): **지지** = 두 번 모두 427 이상(세 반복의 최댓값 초과). **부분 지지** = 두 번의 평균이 421 초과지만 한 번이라도 427 미만. **기각** = 두 번의 평균이 421 이하.
+- 함께 기록: task 별 성공, 실패 단계, 방향 전환 비율(jitter_metric.py, K + 평균 평가와 비교), T7+T9+T10 합(기준 119·117), 학습 시간, 학습·평가 VRAM.
+- 제출과의 관계: 제출 모델은 자동으로 바꾸지 않는다. 지지로 끝나고 마감(12/15 23:59) 전에 새 폴더 확인까지 할 시간이 남을 때만, 사용자에게 두 모델을 보여 주고 고르게 한다. 바꾸면 평가 명령도 `eval_smooth_noise.sh --sigma 4` 로 바뀐다.
