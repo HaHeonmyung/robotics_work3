@@ -1,0 +1,18 @@
+{
+  "task": "T7",
+  "instruction": "Open the top layer of the drawer and put the bowl inside.",
+  "policy_path": "/home/cai/vla_lab_runs/smolvla_h50k_smooth4/checkpoints/last/pretrained_model",
+  "episodes": 50,
+  "successes": 28,
+  "episodes_with_self_contact": 0,
+  "horizon_steps": 1254,
+  "seeds": [
+    100000,
+    100049
+  ],
+  "wall_minutes": 132.6,
+  "videos": {
+    "success": "T7_success_seed100002.mp4",
+    "failure": "T7_failure_seed100000.mp4"
+  }
+}

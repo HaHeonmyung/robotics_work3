@@ -1,0 +1,40 @@
+2026-12-14_21:16:42 exp26 start
+2026-12-15_01:16:46 train exit 0
+2026-12-15_01:16:46 launch rep1 a (T9 T1 T6) free 48742 MiB
+2026-12-15_01:19:16 launch rep2 a (T9 T1 T6) free 39891 MiB
+2026-12-15_01:21:47 launch rep1 b (T10 T2 T4) free 34350 MiB
+2026-12-15_01:24:17 launch rep2 b (T10 T2 T4) free 28402 MiB
+2026-12-15_01:26:47 launch rep1 c (T7 T3 T8) free 22757 MiB
+2026-12-15_01:29:17 launch rep2 c (T7 T3 T8) free 17198 MiB
+2026-12-15_01:31:47 launch rep1 d (T5) free 14774 MiB
+2026-12-15_01:41:17 launch rep2 d (T5) free 9424 MiB
+2026-12-15_02:34:04 PAUSED by user request (SIGSTOP pgid 715312)
+2026-12-15_02:36:48 STOPPED by user request (processes ended to free GPU memory; finished episodes kept)
+2026-12-15_03:41:38 exp26 resume
+2026-12-15_03:41:38 launch rep1 a free 48749 MiB
+2026-12-15_03:44:08 launch rep2 a free 43193 MiB
+2026-12-15_03:46:38 launch rep1 b free 37660 MiB
+2026-12-15_03:49:08 launch rep2 b free 31861 MiB
+2026-12-15_03:51:38 launch rep1 c free 26065 MiB
+2026-12-15_03:54:08 launch rep2 c free 20388 MiB
+2026-12-15_03:56:38 launch rep1 d free 14929 MiB
+2026-12-15_03:59:08 launch rep2 d free 9282 MiB
+2026-12-15_04:28:40 STOPPED by user request (second time; finished episodes kept)
+2026-12-15_04:52:44 exp26 resume
+2026-12-15_04:52:44 launch rep1 a free 48732 MiB
+2026-12-15_04:55:14 launch rep2 a free 43193 MiB
+2026-12-15_04:57:44 launch rep1 b free 37654 MiB
+2026-12-15_05:00:14 launch rep2 b free 31857 MiB
+2026-12-15_05:02:44 launch rep1 c free 26002 MiB
+2026-12-15_05:05:14 launch rep2 c free 20502 MiB
+2026-12-15_05:07:44 launch rep1 d free 14945 MiB
+2026-12-15_05:10:14 launch rep2 d free 9347 MiB
+2026-12-15_08:56:59 rep1 a done
+2026-12-15_09:53:14 rep2 a done
+2026-12-15_10:21:52 rep1 d done
+2026-12-15_10:34:43 rep2 d done
+2026-12-15_11:00:32 rep2 b done
+2026-12-15_11:01:44 rep1 b done
+2026-12-15_11:28:14 rep1 c done
+2026-12-15_11:43:09 rep2 c done
+2026-12-15_11:43:14 EXP26_DONE
